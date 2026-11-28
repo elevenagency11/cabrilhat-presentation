@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#b0583a">
+<meta property="og:title" content="La Chèvrerie Cabrilhat · Votre nouveau site">
+<meta property="og:description" content="Présentation du site réalisé par Eleven Agency.">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<title>Chèvrerie Cabrilhat – Votre site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Hanken+Grotesk:wght@400;500;600&display=swap">
+<style>
+  /* Présentation client signée Eleven Agency : une seule colonne pensée pour le téléphone,
+     le vrai site jouable dans un cadre, puis la visite écran par écran.
+     Charte Eleven Agency, un seul thème clair assumé. */
+  :root {
+    --ivoire: #f7f2e9;
+    --creme: #efe6d6;
+    --pierre: #e4d7c1;
+    --trait: #ddd0ba;
+    --brun: #2f2219;
+    --brun-doux: #6c5847;
+    --nuit: #1b1410;
+    --terracotta: #b0583a;
+    --dore: #b8935a;
+    --titres: "Bricolage Grotesque", "Hanken Grotesk", system-ui, sans-serif;
+    --texte: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --r-image: 24px;
+    --r-bloc: 32px;
+    --largeur: 1120px;
+    color-scheme: light;
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body {
+    margin: 0;
+    background: var(--ivoire);
+    color: var(--brun);
+    font-family: var(--texte);
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; height: auto; display: block; }
+  a { color: inherit; }
+
+  .wrap {
+    width: 100%;
+    max-width: calc(var(--largeur) + 48px);
+    margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+
+  h1, h2, h3 {
+    font-family: var(--titres);
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
+    margin: 0;
+    text-wrap: balance;
+  }
+  h1 { font-size: clamp(44px, 11vw, 92px); }
+  h2 { font-size: clamp(32px, 7vw, 56px); }
+  h3 { font-size: 22px; letter-spacing: -0.025em; line-height: 1.2; }
+  p { margin: 0; }
+
+  .surtitre {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--brun-doux);
+  }
+  .chapeau { font-size: 19px; line-height: 1.55; color: var(--brun-doux); max-width: 34em; }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 52px;
+    padding: 0 26px;
+    border: 0;
+    border-radius: 999px;
+    font: 600 16px/1 var(--texte);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .btn:focus-visible { outline: 3px solid var(--dore); outline-offset: 3px; }
+  .btn svg { width: 18px; height: 18px; }
+
+  /* ---------- En-tête terracotta ---------- */
+  .hero {
+    background: var(--terracotta);
+    color: var(--ivoire);
+    margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+    padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+    padding-bottom: 56px;
+  }
+  .hero .wrap { display: grid; gap: 28px; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+  .marque { font-family: var(--titres); font-weight: 650; font-size: 18px; letter-spacing: -0.02em; }
+  .hero .surtitre { color: var(--pierre); }
+  .hero h1 { color: var(--ivoire); margin-top: 20px; }
+  .hero .chapeau { color: var(--ivoire); opacity: 0.92; margin-top: 18px; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .btn-ivoire { background: var(--ivoire); color: var(--brun); }
+  .btn-ivoire:hover { background: var(--creme); }
+  .btn-ligne { background: transparent; color: var(--ivoire); box-shadow: inset 0 0 0 1.5px rgba(247, 242, 233, 0.6); }
+  .btn-ligne:hover { box-shadow: inset 0 0 0 1.5px var(--ivoire); }
+  .adresse {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 15px; letter-spacing: 0.03em; color: var(--ivoire);
+  }
+  .adresse span { width: 8px; height: 8px; border-radius: 4px; background: var(--dore); }
+
+  /* ---------- Le vrai site ---------- */
+  .essai { padding-block: 56px 64px; }
+  .essai-head { display: grid; gap: 14px; margin-bottom: 32px; }
+  .essai-grid { display: grid; gap: 32px; align-items: end; }
+  .phone {
+    position: relative;
+    width: min(100%, 390px);
+    margin-inline: auto;
+    border-radius: 48px;
+    padding: 11px;
+    background: var(--nuit);
+  }
+  .phone-screen {
+    position: relative;
+    border-radius: 38px;
+    overflow: hidden;
+    aspect-ratio: 390 / 780;
+    background: var(--creme);
+  }
+  .phone-screen iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .phone-notch { position: absolute; top: 19px; left: 50%; width: 92px; height: 24px; margin-left: -46px; border-radius: 12px; background: var(--nuit); z-index: 2; pointer-events: none; }
+  .laptop { display: none; }
+  .essai-note { margin-top: 20px; display: grid; gap: 14px; justify-items: center; text-align: center; }
+  .essai-note p { font-size: 15px; color: var(--brun-doux); max-width: 30em; }
+  .btn-terre { background: var(--terracotta); color: var(--ivoire); }
+  .btn-terre:hover { background: #9c4c31; }
+
+  /* ---------- Visite écran par écran ---------- */
+  .band { padding-block: 64px; }
+  .band.creme { background: var(--creme); }
+  .step { display: grid; gap: 28px; }
+  .step-copy { display: grid; gap: 14px; align-content: start; }
+  .step-num { font-family: var(--titres); font-weight: 650; font-size: 15px; color: var(--dore); letter-spacing: 0.04em; }
+  .shots { position: relative; margin: 0; }
+  .shot-phone {
+    width: min(100%, 420px);
+    margin-inline: auto;
+    border-radius: 30px;
+    border: 8px solid var(--nuit);
+    background: var(--nuit);
+  }
+  .shot-desk { display: none; border-radius: var(--r-image); }
+  .faits { display: grid; gap: 0; margin-top: 6px; }
+  .fait { display: flex; gap: 14px; align-items: baseline; padding-block: 12px; border-top: 1px solid var(--trait); }
+  .fait b { font-family: var(--titres); font-weight: 650; font-size: 22px; letter-spacing: -0.02em; min-width: 76px; color: var(--terracotta); }
+  .fait span { color: var(--brun-doux); }
+
+  /* ---------- Pour bien démarrer ---------- */
+  .demarrer { padding-block: 64px; }
+  .demarrer-list { display: grid; gap: 0; margin-top: 32px; }
+  .item { display: grid; gap: 8px; padding-block: 24px; border-top: 1px solid var(--trait); }
+  .item p { color: var(--brun-doux); }
+  .item .cle { color: var(--terracotta); font-weight: 600; word-break: break-word; }
+
+  /* ---------- Merci ---------- */
+  .fin { background: var(--nuit); color: var(--ivoire); padding-block: 72px calc(72px + env(safe-area-inset-bottom, 0px)); }
+  .fin .wrap { display: grid; gap: 18px; }
+  .fin h2 { color: var(--ivoire); font-size: clamp(44px, 11vw, 88px); }
+  .fin .chapeau { color: var(--pierre); }
+  .signature { margin-top: 18px; font-family: var(--titres); font-weight: 650; font-size: 26px; letter-spacing: -0.03em; }
+  .devise { color: var(--dore); }
+  .fin a { color: var(--ivoire); text-underline-offset: 4px; text-decoration-color: rgba(247, 242, 233, 0.4); }
+
+  /* ---------- Démo plein écran ---------- */
+  .plein {
+    position: fixed; inset: 0; z-index: 50;
+    display: flex; flex-direction: column;
+    background: var(--nuit);
+  }
+  .plein[hidden] { display: none; }
+  .plein-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 10px);
+    padding-bottom: 10px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    color: var(--ivoire); font-size: 14px;
+  }
+  .plein-bar .btn { min-height: 40px; padding: 0 18px; font-size: 14px; }
+  .plein iframe { flex: 1; width: 100%; border: 0; background: var(--ivoire); }
+  body.verrou { overflow: hidden; }
+
+  /* ---------- Grand écran ---------- */
+  @media (min-width: 900px) {
+    .hero { padding-top: calc(env(safe-area-inset-top, 0px) + 36px); padding-bottom: 88px; }
+    .hero-main { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 56px; align-items: end; }
+    .hero-photo { border-radius: var(--r-image); aspect-ratio: 4 / 5; object-fit: cover; width: 100%; }
+    .essai { padding-block: 96px; }
+    .essai-head { max-width: 720px; }
+    .essai-grid { grid-template-columns: minmax(0, 1fr) 330px; gap: 48px; }
+    .laptop { display: block; }
+    .laptop-lid { background: var(--nuit); border-radius: 22px 22px 8px 8px; padding: 16px 16px 20px; }
+    .laptop-screen { position: relative; overflow: hidden; border-radius: 6px; background: var(--creme); }
+    .laptop-screen iframe { position: absolute; top: 0; left: 0; width: 1440px; height: 900px; border: 0; transform-origin: 0 0; }
+    .laptop-base { height: 18px; margin: 0 -6%; border-radius: 0 0 18px 18px; background: linear-gradient(var(--pierre), #c9b9a0); }
+    .phone { width: 330px; }
+    .essai-note { justify-items: start; text-align: left; }
+    .band { padding-block: 104px; }
+    .step { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 64px; align-items: center; }
+    .band.creme .step { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+    .band.creme .step-copy { order: 2; }
+    .shots { padding-bottom: 40px; }
+    .shot-desk { display: block; width: 100%; }
+    .shot-phone { position: absolute; right: -12px; bottom: 0; width: 26%; border-width: 6px; border-radius: 26px; }
+    .demarrer-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px; }
+  }
+  @media (max-width: 899px) { .hero-photo { display: none; } }
+</style>
+<style>[hidden]{display:none!important} :root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="marque">Eleven Agency</span>
+      <span class="adresse"><span></span>cabrilhat.com</span>
+    </div>
+    <div class="hero-main">
+      <div>
+        <p class="surtitre">Réalisation · Site internet</p>
+        <h1>La Chèvrerie Cabrilhat</h1>
+        <p class="chapeau">Votre nouveau site est prêt. Essayez-le comme le feront vos clients, puis découvrez-le écran par écran.</p>
+        <div class="hero-actions" style="margin-top:28px">
+          <button class="btn btn-ivoire" type="button" data-open-demo>
+            Essayer le site
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <a class="btn btn-ligne" href="#visite">Voir la visite</a>
+        </div>
+      </div>
+      <img class="hero-photo" src="img/hero.jpg" alt="Les sept savons au lait de chèvre empilés sur un rocher, dans une prairie avec des chèvres" width="1199" height="1312">
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="essai" aria-labelledby="essai-titre">
+    <div class="wrap">
+      <div class="essai-head">
+        <p class="surtitre">Le vrai site, à essayer</p>
+        <h2 id="essai-titre">Faites défiler, touchez, commandez</h2>
+        <p class="chapeau">Ce n’est pas une image : c’est votre site. Parcourez les rubriques, ajoutez des savons au panier et ouvrez le formulaire de commande.</p>
+      </div>
+      <div class="essai-grid">
+        <div class="laptop" aria-hidden="false">
+          <div class="laptop-lid">
+            <div class="laptop-screen" data-scale>
+              <iframe title="Le site sur ordinateur" data-src="site/index.html" loading="lazy"></iframe>
+            </div>
+          </div>
+          <div class="laptop-base"></div>
+        </div>
+        <div>
+          <div class="phone">
+            <span class="phone-notch"></span>
+            <div class="phone-screen">
+              <iframe title="Le site sur téléphone" src="site/index.html" loading="lazy"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="essai-note">
+        <button class="btn btn-terre" type="button" data-open-demo>
+          Ouvrir en plein écran
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+        </button>
+        <p>Version de démonstration : aucune commande n’est envoyée.</p>
+      </div>
+    </div>
+  </section>
+
+  <div id="visite">
+    <section class="band creme" aria-labelledby="t-accueil">
+      <div class="wrap step">
+        <div class="step-copy">
+          <p class="step-num">01 · L’accueil</p>
+          <h2 id="t-accueil">Vos savons dans la prairie</h2>
+          <p class="chapeau">Dès l’arrivée, la photo des savons, votre nom et deux chemins : voir les savons ou découvrir l’élevage. Le médaillon de votre logo se balance doucement.</p>
+        </div>
+        <figure class="shots">
+          <img class="shot-desk" src="img/ordinateur-01-accueil.jpg" alt="Accueil du site sur ordinateur" loading="lazy" width="1600" height="1000">
+          <img class="shot-phone" src="img/mobile-01-accueil.jpg" alt="Accueil du site sur téléphone" loading="lazy" width="647" height="1400">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="t-elevage">
+      <div class="wrap step">
+        <div class="step-copy">
+          <p class="step-num">02 · L’élevage</p>
+          <h2 id="t-elevage">Vos chèvres, au premier plan</h2>
+          <p class="chapeau">Les photos de vos alpines chamoisées et l’histoire de la ferme, à Culhat, depuis bientôt 20 ans.</p>
+        </div>
+        <figure class="shots">
+          <img class="shot-desk" src="img/ordinateur-02-elevage.jpg" alt="Rubrique élevage sur ordinateur" loading="lazy" width="1600" height="1000">
+          <img class="shot-phone" src="img/mobile-02-elevage.jpg" alt="Rubrique élevage sur téléphone" loading="lazy" width="647" height="1400">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band creme" aria-labelledby="t-savons">
+      <div class="wrap step">
+        <div class="step-copy">
+          <p class="step-num">03 · Les savons</p>
+          <h2 id="t-savons">Sept parfums, en vente en ligne</h2>
+          <div class="faits">
+            <div class="fait"><b>7</b><span>parfums, chacun avec sa photo</span></div>
+            <div class="fait"><b>4 €</b><span>le savon, ajouté au panier en un geste</span></div>
+            <div class="fait"><b>3,90 €</b><span>de livraison minimum, en France métropolitaine</span></div>
+          </div>
+        </div>
+        <figure class="shots">
+          <img class="shot-desk" src="img/ordinateur-03-savons.jpg" alt="Rubrique savons sur ordinateur" loading="lazy" width="1600" height="1000">
+          <img class="shot-phone" src="img/mobile-03-savons.jpg" alt="Rubrique savons sur téléphone" loading="lazy" width="647" height="1400">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="t-commande">
+      <div class="wrap step">
+        <div class="step-copy">
+          <p class="step-num">04 · La commande</p>
+          <h2 id="t-commande">Commander en trois étapes</h2>
+          <div class="faits">
+            <div class="fait"><b>1</b><span>Le client choisit ses savons et ouvre son panier.</span></div>
+            <div class="fait"><b>2</b><span>Il laisse son prénom, son nom et son téléphone.</span></div>
+            <div class="fait"><b>3</b><span>Vous recevez la commande par e-mail et vous le rappelez pour la livraison et le règlement.</span></div>
+          </div>
+          <p class="chapeau" style="font-size:16px">Pas de paiement en ligne : rien de plus à gérer.</p>
+        </div>
+        <figure class="shots">
+          <img class="shot-phone" style="position:static; width:min(100%, 420px); border-width:8px; border-radius:30px" src="img/mobile-08-panier-commande.jpg" alt="Panier ouvert sur téléphone avec le formulaire de commande et le chevreau" loading="lazy" width="647" height="1400">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band creme" aria-labelledby="t-fromages">
+      <div class="wrap step">
+        <div class="step-copy">
+          <p class="step-num">05 · Les fromages</p>
+          <h2 id="t-fromages">Le fromage, c’est à la ferme</h2>
+          <p class="chapeau">Une rubrique claire : les fromages se vendent uniquement sur place, avec un lien direct vers l’adresse.</p>
+        </div>
+        <figure class="shots">
+          <img class="shot-desk" src="img/ordinateur-04-fromages.jpg" alt="Rubrique fromages sur ordinateur" loading="lazy" width="1600" height="1000">
+          <img class="shot-phone" src="img/mobile-04-fromages.jpg" alt="Rubrique fromages sur téléphone" loading="lazy" width="647" height="1400">
+        </figure>
+      </div>
+    </section>
+
+    <section class="band" aria-labelledby="t-trouver">
+      <div class="wrap step">
+        <div class="step-copy">
+          <p class="step-num">06 · Nous trouver</p>
+          <h2 id="t-trouver">Venir jusqu’à vous</h2>
+          <p class="chapeau">L’adresse de la ferme, votre e-mail et une carte Google Maps pour trouver le chemin.</p>
+        </div>
+        <figure class="shots">
+          <img class="shot-desk" src="img/ordinateur-05-nous-trouver.jpg" alt="Rubrique nous trouver sur ordinateur" loading="lazy" width="1600" height="1000">
+          <img class="shot-phone" src="img/mobile-05-nous-trouver.jpg" alt="Rubrique nous trouver sur téléphone" loading="lazy" width="647" height="1400">
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <section class="demarrer" aria-labelledby="t-demarrer">
+    <div class="wrap">
+      <p class="surtitre">Pour bien démarrer</p>
+      <h2 id="t-demarrer" style="margin-top:14px">Trois choses à savoir</h2>
+      <div class="demarrer-list">
+        <div class="item">
+          <h3>La première commande</h3>
+          <p>Un e-mail « Activate Form » arrivera sur <span class="cle">julie.mayet63920@gmail.com</span>. Cliquez une seule fois sur son lien : les commandes suivantes arriveront directement.</p>
+        </div>
+        <div class="item">
+          <h3>L’adresse du site</h3>
+          <p><span class="cle">cabrilhat.com</span>, à partager sur vos réseaux, vos étiquettes de savon et vos cartes.</p>
+        </div>
+        <div class="item">
+          <h3>Un changement ?</h3>
+          <p>Un prix, un parfum, une photo ou un texte à modifier : écrivez-nous, nous nous en occupons.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="fin">
+  <div class="wrap">
+    <h2>Merci, Julie.</h2>
+    <p class="chapeau">Nous restons à votre écoute pour la mise en ligne et pour la suite.</p>
+    <p class="signature">Eleven Agency</p>
+    <p class="devise">Votre image de marque, du plus petit détail au grand projet.</p>
+    <p><a href="https://elevenagency.eu" target="_blank" rel="noopener">elevenagency.eu</a></p>
+  </div>
+</footer>
+
+<div class="plein" id="plein" hidden role="dialog" aria-modal="true" aria-label="Le site en plein écran">
+  <div class="plein-bar">
+    <span>Démonstration · cabrilhat.com</span>
+    <button class="btn btn-ivoire" type="button" id="fermer">Fermer</button>
+  </div>
+  <iframe id="plein-frame" title="Le site en plein écran"></iframe>
+</div>
+
+<script>
+  (function () {
+    // Ordinateur : le site est affiché en 1440 px de large puis réduit à la taille de l'écran du portable.
+    var big = window.matchMedia("(min-width: 900px)");
+    var scaled = document.querySelector("[data-scale]");
+    function fit() {
+      if (!scaled || !big.matches) return;
+      var frame = scaled.querySelector("iframe");
+      if (!frame.getAttribute("src")) frame.setAttribute("src", frame.getAttribute("data-src"));
+      var s = scaled.clientWidth / 1440;
+      frame.style.transform = "scale(" + s + ")";
+      scaled.style.height = Math.round(900 * s) + "px";
+    }
+    if (scaled && "ResizeObserver" in window) new ResizeObserver(fit).observe(scaled);
+    big.addEventListener ? big.addEventListener("change", fit) : big.addListener(fit);
+    fit();
+
+    // Plein écran : le site occupe tout l'écran, avec un bouton pour revenir.
+    var plein = document.getElementById("plein");
+    var frame = document.getElementById("plein-frame");
+    var opener = null;
+    function open(e) {
+      opener = e.currentTarget;
+      if (!frame.getAttribute("src")) frame.setAttribute("src", "site/index.html");
+      plein.hidden = false;
+      document.body.classList.add("verrou");
+      document.getElementById("fermer").focus();
+    }
+    function close() {
+      plein.hidden = true;
+      document.body.classList.remove("verrou");
+      if (opener) opener.focus();
+    }
+    document.querySelectorAll("[data-open-demo]").forEach(function (b) { b.addEventListener("click", open); });
+    document.getElementById("fermer").addEventListener("click", close);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !plein.hidden) close(); });
+  })();
+</script>
+
+</body>
+</html>
