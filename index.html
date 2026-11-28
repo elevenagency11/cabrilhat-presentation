@@ -24,10 +24,10 @@
 
   .mocks { display: grid; gap: 8px; padding-block: 8px 40px; }
 
-  .site-label { padding-block: 0 14px; display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-top: 1px solid var(--trait); padding-top: 18px; }
-  .site-label span { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--brun-doux); }
-  .site-label a { font-size: 15px; color: var(--brun); }
-  .site { display: block; width: 100%; height: 100vh; height: 100dvh; border: 0; border-top: 1px solid var(--trait); border-bottom: 1px solid var(--trait); }
+  .cta { display: flex; justify-content: center; padding-block: 8px 24px; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 56px; padding: 0 32px; border-radius: 999px; background: #b0583a; color: var(--ivoire); font-weight: 500; font-size: 17px; text-decoration: none; }
+  .btn:active { transform: scale(.98); }
+  .btn:focus-visible { outline: 3px solid #b8935a; outline-offset: 3px; }
 
   footer { padding-top: 28px; padding-bottom: calc(env(safe-area-inset-bottom) + 36px); font-size: 14px; color: var(--brun-doux); }
   footer a { color: var(--brun); }
@@ -46,11 +46,9 @@
       <img src="mockups/m-panier.jpg" alt="Le panier et le formulaire de commande sur téléphone" width="944" height="1800" style="max-width:520px; margin-inline:auto">
     </div>
 
-    <div class="wrap site-label">
-      <span>Le site</span>
-      <a href="site/index.html" target="_blank" rel="noopener">Ouvrir en plein écran</a>
+    <div class="wrap cta">
+      <a class="btn" href="site/index.html">Ouvrir le site en plein écran</a>
     </div>
-    <iframe class="site" src="site/index.html" title="Le site de la Chèvrerie Cabrilhat" loading="lazy"></iframe>
   </main>
 
   <footer class="wrap">
